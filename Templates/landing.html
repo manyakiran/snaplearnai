@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapLearner - AI Powered Image Query</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-title">
+                <span class="logo-icon">📸</span>
+                <span class="logo-text">SnapLearner</span>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'landing' %}" class="nav-btn">Home</a>
+                <a href="{% url 'register' %}" class="nav-btn">Register</a>
+                <a href="{% url 'login' %}" class="nav-btn">Login</a>
+                <a href="{% url 'admin_login' %}" class="nav-btn admin">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="landing-main">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>AI Powered Image Query</h1>
+                <p>Upload images, PDFs, DOCX, or TXT files and ask anything about them. Get instant answers with SnapLearner.</p>
+                <div class="hero-buttons">
+                    <a href="{% url 'register' %}" class="btn primary">Get Started</a>
+                    <a href="{% url 'login' %}" class="btn secondary">Sign In</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <style>
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-title .logo-icon {
+            font-size: 28px;
+        }
+        .nav-title .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+        .nav-links {
+            display: flex;
+            gap: 16px;
+        }
+        .nav-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .signup {
+            background: var(--primary);
+            color: white;
+        }
+        .signup:hover {
+            background: var(--primary-dark);
+        }
+        .admin {
+            background: #f59e0b;
+            color: #000;
+        }
+        .admin:hover {
+            background: #d97706;
+        }
+        .nav-btn:not(.admin):not(.signup):not(.signin) {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        .nav-btn:not(.admin):not(.signup):not(.signin):hover {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+        .signin:hover {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+        .landing-main {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        .primary {
+            background: var(--primary);
+            color: white;
+        }
+        .primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        .secondary:hover {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</body>
+</html>

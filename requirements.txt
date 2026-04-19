@@ -1,0 +1,4 @@
+Django==5.2.1
+bytez==0.6.3
+python-docx==1.1.2
+PyMuPDF==1.25.2

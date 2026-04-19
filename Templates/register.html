@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SnapLearnAI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-title">
+                <span class="logo-icon">📸</span>
+                <span class="logo-text">SnapLearner</span>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'landing' %}" class="nav-btn">Home</a>
+                <a href="{% url 'register' %}" class="nav-btn">Register</a>
+                <a href="{% url 'login' %}" class="nav-btn">Login</a>
+                <a href="{% url 'admin_login' %}" class="nav-btn admin">Admin</a>
+            </div>
+        </div>
+    </nav>
+    <div class="auth-container" style="padding-top: 80px;">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="logo-icon">📸</span>
+                <h1>SnapLearnAI</h1>
+                <p>Create your account</p>
+            </div>
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile</label>
+                    <input type="text" id="mobile" name="mobile">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="auth-btn">Register</button>
+            </form>
+            <div class="auth-links">
+                <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-title .logo-icon {
+            font-size: 28px;
+        }
+        .nav-title .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+        .nav-links {
+            display: flex;
+            gap: 16px;
+        }
+        .nav-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .signup {
+            background: var(--primary);
+            color: white;
+        }
+        .signup:hover {
+            background: var(--primary-dark);
+        }
+        .admin {
+            background: #f59e0b;
+            color: #000;
+        }
+        .admin:hover {
+            background: #d97706;
+        }
+        .nav-btn:not(.admin):not(.signup):not(.signin) {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        .nav-btn:not(.admin):not(.signup):not(.signin):hover {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+        .signin {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        .signin:hover {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg);
+        }
+        .auth-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 400px;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .auth-header .logo-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .auth-header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        .auth-header p {
+            color: var(--text-light);
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .form-group input {
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+        .auth-btn {
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .auth-btn:hover {
+            background: var(--primary-dark);
+        }
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .auth-links a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</body>
+</html>
